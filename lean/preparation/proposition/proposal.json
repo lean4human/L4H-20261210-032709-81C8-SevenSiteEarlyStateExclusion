@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $J$ be any real symmetric tridiagonal $7\\times7$ matrix with strictly positive entries $J_{j,j+1}=J_{j+1,j}$ for $0\\le j<6$ and arbitrary real diagonal entries.",
+      "id": "jacobi-domain",
+      "lean_fragment": "∀ (r : Fin 6 → ℝ) (q : Fin 7 → ℝ) (T : ℝ), (∀ j, 0 < r j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume its spectrum is symmetric about zero, so $-\\lambda$ is an eigenvalue whenever $\\lambda$ is.",
+      "id": "zero-symmetric-spectrum",
+      "lean_fragment": "(∀ k, ∃ l, eigenvalues l = -eigenvalues k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$e^{-iTJ}e_0=e^{i\\phi}e_6$ for some real $\\phi$",
+      "id": "perfect-transfer",
+      "lean_fragment": "0 < T → SevenSiteESE.hasPST J T 0 (Fin.last 6) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and no such transfer occurs at any $0<t<T$.",
+      "id": "first-transfer",
+      "lean_fragment": "(∀ t, 0 < t → t < T → ¬ SevenSiteESE.hasPST J t 0 (Fin.last 6)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the first site never has zero return amplitude at a time $0<\\tau<T$",
+      "id": "absence-of-ese",
+      "lean_fragment": "¬ ∃ τ, 0 < τ ∧ τ < T ∧ SevenSiteESE.propagator J τ 0 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive eigenvalue of $J$ is an integer multiple of its smallest positive eigenvalue.",
+      "id": "positive-eigenvalue-multiples",
+      "lean_fragment": "∃ k₀, 0 < eigenvalues k₀ ∧\n        (∀ k, 0 < eigenvalues k → eigenvalues k₀ ≤ eigenvalues k) ∧\n        ∀ k, 0 < eigenvalues k → ∃ n : ℤ, eigenvalues k = n * eigenvalues k₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the first site never has zero return amplitude at a time $0<\\tau<T$ if and only if every positive eigenvalue of $J$ is an integer multiple of its smallest positive eigenvalue.",
+      "id": "equivalence",
+      "lean_fragment": "((¬ ∃ τ, 0 < τ ∧ τ < T ∧ SevenSiteESE.propagator J τ 0 0 = 0) ↔",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full seven-site biconditional for all positive-coupling Jacobi chains with zero-centered symmetric spectrum and an earliest terminal transfer.",
+      "credit": "Mia G. Escobar and Valentin Garcia posed Conjecture 4.1 and proved two special families. The preprint credits Anastasiia Minenkova as project advisor. TrureTuring supplies a subsequent formal proof.",
+      "motivation": "A return-amplitude zero could allow a new state to be injected at the sender site before its first perfect transfer. The conjecture asks whether the positive spectrum determines the absence of such zeros.",
+      "statement": "Prove that the first site never has zero return amplitude at a time $0<\\tau<T$ if and only if every positive eigenvalue of $J$ is an integer multiple of its smallest positive eigenvalue. The return amplitude at time $\\tau$ is $(e^{-i\\tau J})_{00}$.",
+      "title": "Escobar–Garcia Conjecture 4.1 on early state exclusion in seven-qubit spin chains"
+    },
+    "zh": {
+      "contribution": "目标形式化完整的七站点等价判据，覆盖相邻耦合为正、谱关于零对称且存在首次端到端完美态转移的所有 Jacobi 链。",
+      "credit": "Mia G. Escobar 与 Valentin Garcia 提出猜想 4.1 并证明两类特例。预印本署 Anastasiia Minenkova 为项目指导。TrureTuring 提供后续形式化证明。",
+      "motivation": "返回振幅若在首次完美态转移前归零，发送端就可能提前用于注入新态。猜想询问正谱能否判定这种零点的缺失。",
+      "statement": "证明在所有 $0<\\tau<T$ 的时刻，首站点的返回振幅均非零，当且仅当 $J$ 的每个正特征值都是最小正特征值的整数倍。时刻 $\\tau$ 的返回振幅为 $(e^{-i\\tau J})_{00}$。",
+      "title": "Escobar–Garcia 猜想 4.1：七量子比特自旋链中的早期态排除"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-032709-81C8-SevenSiteEarlyStateExclusion",
+  "review_scope": {
+    "boundary_cases": "The couplings exclude zero and both temporal inequalities are strict. The spectral minimum and integer multiple tests use strictly positive eigenvalues.",
+    "correspondence": {
+      "conclusion": "There is no first-site return-amplitude zero strictly between zero and T if and only if all positive eigenvalues are integer multiples of their minimum.",
+      "correspondence": "The source phase equation is equivalent to squared modulus one of the corresponding adjoint entry by unitarity. The source ESE condition is existential, and the left side of the Iff negates it.",
+      "definitions": "Six couplings and seven potentials define J, the Hermitian eigenvalue function gives its real spectrum, and the complex matrix exponential defines the transfer and return amplitudes.",
+      "hypotheses": "All couplings are strictly positive, the spectrum is closed under negation, and T is the first positive time of perfect transfer from site zero to site six.",
+      "reviewer": "site-review-oIkK85Qf7Je8QhLBNbtfGz7Ny0sIH32zxmWNMVrMa5E",
+      "scope": "The target covers the complete seven-site conjecture. The two special-family theorems and the proposed arbitrary-odd-order extension have their own scopes.",
+      "source_statement": "The frozen problem block restates Conjecture 4.1 in Section 4, page 10 of arXiv:2507.18767v1, using the conventions of Equations (1.1), (1.2) and (1.4) and Section 2.2."
+    },
+    "dependencies": "Target.lean imports Mathlib and supplies the Jacobi, Hermiticity and propagator definitions locally. The fixed TrureTuring declaration is cited in the proof wrapper.",
+    "domains": "There are six real edge weights, seven real potentials and real times. The matrix and amplitudes use ℂ, its eigenvalues use ℝ and the multipliers use ℤ.",
+    "nonvacuity": "Figures 2 and 3 and Theorems 3.2 and 3.4 give valid PST chains on both sides of the two predicates.",
+    "preparer": "site-publication-b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
+    "reviewer": "site-review-oIkK85Qf7Je8QhLBNbtfGz7Ny0sIH32zxmWNMVrMa5E",
+    "source_sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0",
+    "target_digest": "c3d2ef182e015c51d7ea69da4478b70d20f5483447e66731cafaeed00b076990"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mia G. Escobar",
+      "Valentin Garcia"
+    ],
+    "locator": "Conjecture 4.1, §4, printed and PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Mia G. Escobar and Valentin Garcia pose Conjecture 4.1 and prove two special families in Theorems 3.2 and 3.4. The preprint lists Anastasiia Minenkova as project advisor. TrureTuring proves the full seven-site equivalence in the cited fixed declaration.",
+    "revision": "b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
+    "sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0"
+  },
+  "source_digest": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0",
+  "sources": {
+    "README.md": {
+      "sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/- The path Hamiltonian and propagator conventions follow TrureTuring at\n   60e05b8f00446405fcf3d4251896a4c004852ef7. -/\n\n/-- The Jacobi matrix of a weighted path with real vertex potentials. -/\nnoncomputable def SevenSiteESE.hamiltonian {m : ℕ}\n    (r : Fin m → ℝ) (q : Fin (m + 1) → ℝ) :\n    Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=\n  Matrix.of fun i j =>\n    if i = j then (q i : ℂ)\n    else if h : (i : ℕ) + 1 = j then (r ⟨i, by have := j.isLt; omega⟩ : ℂ)\n    else if h : (j : ℕ) + 1 = i then (r ⟨j, by have := i.isLt; omega⟩ : ℂ)\n    else 0\n\ntheorem SevenSiteESE.hamiltonian_isHermitian {m : ℕ}\n    (r : Fin m → ℝ) (q : Fin (m + 1) → ℝ) :\n    (SevenSiteESE.hamiltonian r q).IsHermitian := by\n  change Matrix.conjTranspose (SevenSiteESE.hamiltonian r q) = SevenSiteESE.hamiltonian r q\n  apply Matrix.ext\n  intro i j\n  rw [Matrix.conjTranspose_apply]\n  by_cases hEq : i = j\n  · subst j\n    simp [SevenSiteESE.hamiltonian, Matrix.of_apply]\n  · by_cases hForward : (i : ℕ) + 1 = j\n    · have hBackward : (j : ℕ) + 1 ≠ i := by omega\n      simp [SevenSiteESE.hamiltonian, Matrix.of_apply, hEq, Ne.symm hEq, hForward, hBackward]\n    · by_cases hBackward : (j : ℕ) + 1 = i <;>\n        simp [SevenSiteESE.hamiltonian, Matrix.of_apply, hEq, Ne.symm hEq, hForward, hBackward]\n\n/-- The time evolution operator at time `t`. -/\nnoncomputable def SevenSiteESE.propagator {V : Type*} [Fintype V] [DecidableEq V]\n    (J : Matrix V V ℂ) (t : ℝ) : Matrix V V ℂ :=\n  NormedSpace.exp (t • ((-Complex.I) • J))\n\n/-- The adjoint evolution has squared entry modulus one, expressing perfect state transfer\nfrom `a` to `b` for a Hermitian Hamiltonian. -/\ndef SevenSiteESE.hasPST {V : Type*} [Fintype V] [DecidableEq V]\n    (J : Matrix V V ℂ) (t : ℝ) (a b : V) : Prop :=\n  Complex.normSq (SevenSiteESE.propagator J (-t) a b) = 1\n\n/-- Escobar and Garcia's Conjecture 4.1 on early state exclusion in seven-site chains. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : Fin 6 → ℝ) (q : Fin 7 → ℝ) (T : ℝ), (∀ j, 0 < r j) →\n    let J := SevenSiteESE.hamiltonian r q\n    let eigenvalues := (SevenSiteESE.hamiltonian_isHermitian r q).eigenvalues\n    (∀ k, ∃ l, eigenvalues l = -eigenvalues k) →\n    0 < T → SevenSiteESE.hasPST J T 0 (Fin.last 6) →\n    (∀ t, 0 < t → t < T → ¬ SevenSiteESE.hasPST J t 0 (Fin.last 6)) →\n    ((¬ ∃ τ, 0 < τ ∧ τ < T ∧ SevenSiteESE.propagator J τ 0 0 = 0) ↔\n      ∃ k₀, 0 < eigenvalues k₀ ∧\n        (∀ k, 0 < eigenvalues k → eigenvalues k₀ ≤ eigenvalues k) ∧\n        ∀ k, 0 < eigenvalues k → ∃ n : ℤ, eigenvalues k = n * eigenvalues k₀)\n",
+    "state": "preparing",
+    "target_digest": "c3d2ef182e015c51d7ea69da4478b70d20f5483447e66731cafaeed00b076990"
+  },
+  "target_id": "proposition"
+}
