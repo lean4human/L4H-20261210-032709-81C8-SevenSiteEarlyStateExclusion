@@ -24,6 +24,30 @@
           "value": "猜想询问，谱的整数倍条件能否判定发送端在首次完美态转移前是否曾经清空。"
         }
       },
+      "review": {
+        "boundary_cases": "The couplings exclude zero and both temporal inequalities are strict. The spectral minimum and integer multiple tests use strictly positive eigenvalues.",
+        "correspondence": {
+          "conclusion": "There is no first-site return-amplitude zero strictly between zero and T if and only if all positive eigenvalues are integer multiples of their minimum.",
+          "correspondence": "The source phase equation is equivalent to squared modulus one of the corresponding adjoint entry by unitarity. The source ESE condition is existential, and the left side of the Iff negates it.",
+          "definitions": "Six couplings and seven potentials define J, the Hermitian eigenvalue function gives its real spectrum, and the complex matrix exponential defines the transfer and return amplitudes.",
+          "hypotheses": "All couplings are strictly positive, the spectrum is closed under negation, and T is the first positive time of perfect transfer from site zero to site six.",
+          "reviewer": "site-review-oIkK85Qf7Je8QhLBNbtfGz7Ny0sIH32zxmWNMVrMa5E",
+          "scope": "The target covers the complete seven-site conjecture. The two special-family theorems and the proposed arbitrary-odd-order extension have their own scopes.",
+          "source_statement": "The frozen problem block restates Conjecture 4.1 in Section 4, page 10 of arXiv:2507.18767v1, using the conventions of Equations (1.1), (1.2) and (1.4) and Section 2.2."
+        },
+        "dependencies": "Target.lean imports Mathlib and supplies the Jacobi, Hermiticity and propagator definitions locally. The fixed TrureTuring declaration is cited in the proof wrapper.",
+        "domains": "There are six real edge weights, seven real potentials and real times. The matrix and amplitudes use ℂ, its eigenvalues use ℝ and the multipliers use ℤ.",
+        "evidence": {
+          "audit_sha256": "83366c3ec5c22e26232faf3ec8a8a97b1eae3ba9aee204b5b72ca3b116f28492",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84ddb61eeeb084939192fb01db5e902a5c1542d5aaea8bf1a31a4d3577339576"
+        },
+        "nonvacuity": "Figures 2 and 3 and Theorems 3.2 and 3.4 give valid PST chains on both sides of the two predicates.",
+        "preparer": "site-publication-b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
+        "reviewer": "site-review-oIkK85Qf7Je8QhLBNbtfGz7Ny0sIH32zxmWNMVrMa5E",
+        "source_sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0",
+        "target_digest": "c3d2ef182e015c51d7ea69da4478b70d20f5483447e66731cafaeed00b076990"
+      },
       "source": {
         "authors": [
           "Mia G. Escobar",
@@ -35,7 +59,7 @@
         "revision": "b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
         "sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3d2ef182e015c51d7ea69da4478b70d20f5483447e66731cafaeed00b076990"
     }
   }

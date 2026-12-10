@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 6 indexes the six edges from 0–1 through 5–6. Fin 7 includes both endpoints. Zero edge weights are outside this domain.",
+      "clause": "jacobi-domain",
+      "conclusion": "The resulting J ranges over the entire Jacobi model of Equation (1.1) at order seven and supplies the same matrix throughout the target.",
+      "definitions": "The path Hamiltonian places q on the diagonal and the same r on each transposed nearest-neighbor pair, with all remaining entries zero.",
+      "dependencies": "The local Hamiltonian is a complex matrix with real entries. The Hermitian lemma makes its real Mathlib eigenvalue enumeration available.",
+      "hypotheses": "Each edge weight is strictly positive. The real diagonal is freely chosen before spectral symmetry and PST are imposed.",
+      "nonvacuity": "Theorem 3.2 at m = 1 supplies a Jacobi chain with spectrum {0, ±1, ±2, ±3} and terminal PST.",
+      "quantifiers": "All six real edge weights, all seven real vertex potentials and all qualifying real times are universally quantified.",
+      "scope_and_credit": "Escobar and Garcia specify the Jacobi model in Equation (1.1) and the seven-site order in Conjecture 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero pairs with itself. Positive Jacobi couplings give simple eigenvalues, so the set condition agrees with symmetry of the sorted list.",
+      "clause": "zero-symmetric-spectrum",
+      "conclusion": "This hypothesis supplies precisely the zero-centered spectral symmetry in the subsequent seven-site equivalence.",
+      "definitions": "Closure under negation expresses the zero-centered spectral pattern explicitly written in Section 2.2.",
+      "dependencies": "The eigenvalue function is the real-valued Hermitian enumeration furnished by the local Hermitian proof and Mathlib.",
+      "hypotheses": "The symmetry condition is imposed on the eigenvalues of the same Hamiltonian used for transfer and return amplitudes.",
+      "nonvacuity": "All values of Figure 2’s spectrum {0, ±1, ±2, ±3} have their negatives in the spectrum.",
+      "quantifiers": "For each eigenvalue index k, there is an index l with the negative real eigenvalue.",
+      "scope_and_credit": "Section 2.2 gives the zero-centered convention. Section 3.3 treats translations of that spectrum separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last coordinates are distinct. The final site index is six in the seven-site model.",
+      "clause": "perfect-transfer",
+      "conclusion": "The forward column is a unit vector. Its last entry has squared modulus one exactly when the column is the last basis vector times a unit phase.",
+      "definitions": "For U(t) = exp(−itJ), Hermiticity gives U(−t) = U(t)*. The squared modulus of U(−t) at (0,6) equals that of U(t) at (6,0).",
+      "dependencies": "The local propagator uses the matrix exponential in the L2 operator norm scope. Its adjoint-time entry is tested with Complex.normSq.",
+      "hypotheses": "J is Hermitian and T is strictly positive. The coordinate zero is the sender and Fin.last 6 is the receiver.",
+      "nonvacuity": "Figure 2 and the examples of Section 3 exhibit Jacobi chains with terminal PST.",
+      "quantifiers": "At the qualifying time T the phase-vector formulation requires existence of a real phase angle.",
+      "scope_and_credit": "Definition 1.1 fixes the phase equation and Remark 1.2 fixes terminal transfer for the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earlier-time test excludes both endpoints and the previous hypothesis separately requires transfer at T.",
+      "clause": "first-transfer",
+      "conclusion": "The qualifying T determines the interval in which the source tests for ESE.",
+      "definitions": "PST at T and its absence at every earlier positive time together characterize the first positive transfer.",
+      "dependencies": "The minimality condition reuses the same local transfer predicate on the same Hamiltonian at every time.",
+      "hypotheses": "T is positive and the endpoints in the predicate at T and in the earlier-time predicate agree.",
+      "nonvacuity": "Under the paper’s coprime integer normalization, the Figure 2 case has first transfer at π.",
+      "quantifiers": "Every real t strictly between zero and T is tested for absence of terminal PST.",
+      "scope_and_credit": "Earliestness is part of Escobar and Garcia’s Definition 1.3 and applies to Conjecture 4.1 through ESE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial time and first-transfer time are excluded. In particular the zero at the first transfer does not count as early.",
+      "clause": "absence-of-ese",
+      "conclusion": "The left side states the absence of early state exclusion as required by the conjecture.",
+      "definitions": "The diagonal entry at row and column zero of exp(−iτJ) represents the first coordinate’s return amplitude.",
+      "dependencies": "SevenSiteESE.propagator gives the complex return entry and the zero test agrees with vanishing of the source inner product.",
+      "hypotheses": "The amplitude test uses the same J and its first positive terminal transfer time T.",
+      "nonvacuity": "Figures 2 and 3 and Theorems 3.2 and 3.4 exhibit both possibilities for early zeros under PST.",
+      "quantifiers": "The left side denies existence of any real τ in the strict interval with zero return amplitude, so every such τ has nonzero amplitude.",
+      "scope_and_credit": "The left side is the negation of ESE from the authors’ Definition 1.3, with the amplitude restated in Equation (2.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum has multiplier one. Multipliers witnessing equality of strictly positive values must be positive. Zero and negative eigenvalues are excluded.",
+      "clause": "positive-eigenvalue-multiples",
+      "conclusion": "The right side requires exact scalar equality of every positive eigenvalue with an integer multiple of the chosen minimum.",
+      "definitions": "The minimum is represented by positivity of its eigenvalue and a lower bound by that value on every positive eigenvalue.",
+      "dependencies": "The complete Hermitian eigenvalue enumeration suffices without using its ordering. Integer witnesses are coerced to real scalars.",
+      "hypotheses": "The eigenvalues are precisely the real eigenvalues of J and both tests are restricted to the strictly positive part.",
+      "nonvacuity": "The zero-symmetric simple seven-site spectrum has three positive eigenvalues. In Figure 2 the minimum one divides the others, and in Figure 3 the minimum three does not divide four.",
+      "quantifiers": "One index k₀ witnesses the positive minimum and every positive eigenvalue index has its own integer multiplier.",
+      "scope_and_credit": "The minimum-positive-eigenvalue divisibility criterion is the right side of Escobar and Garcia’s Conjecture 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both time endpoints are excluded and only the positive eigenvalues are tested. The biconditional permits both sides to be false.",
+      "clause": "equivalence",
+      "conclusion": "The Lean biconditional asserts absence of early zeros implies divisibility, and divisibility implies absence of early zeros.",
+      "definitions": "The two predicates are absence of an open-interval first-site zero and divisibility of the positive spectrum by its minimum.",
+      "dependencies": "The target uses its local definitions and Mathlib. The fixed TrureTuring result is the separately cited proof of the full equivalence.",
+      "hypotheses": "Both directions use the same real Jacobi matrix with positive couplings, zero-symmetric spectrum and earliest terminal transfer time.",
+      "nonvacuity": "The special-family theorems give examples where both sides hold and where both sides fail.",
+      "quantifiers": "Both implications are asserted for every admissible choice of edge weights, potentials and earliest transfer time.",
+      "scope_and_credit": "Escobar and Garcia state the seven-site conjecture. TrureTuring supplies the later formal solution. The odd-order extension is a distinct question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84ddb61eeeb084939192fb01db5e902a5c1542d5aaea8bf1a31a4d3577339576",
+  "repository": "lean4human/L4H-20261210-032709-81C8-SevenSiteEarlyStateExclusion",
+  "reviewer_operation": "site-review-oIkK85Qf7Je8QhLBNbtfGz7Ny0sIH32zxmWNMVrMa5E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target and manuscript account for the entire Jacobi domain, spectral symmetry, earliest terminal PST, absence of an open-interval return-amplitude zero, a least positive eigenvalue and both implications in Conjecture 4.1. Equations (1.1), (1.2), (1.4) and (2.2) and Section 2.2 fix the mathematical objects. Theorems 3.2 and 3.4 concern special spectral families. The arbitrary-odd-order extension and the higher-order existence questions have their own scopes.",
+  "source_digest": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0",
+  "target_id": "proposition"
+}
