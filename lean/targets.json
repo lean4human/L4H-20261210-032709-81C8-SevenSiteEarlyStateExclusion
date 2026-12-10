@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032709-81C8-SevenSiteEarlyStateExclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the first site never has zero return amplitude at a time $0<\\tau<T$ if and only if every positive eigenvalue of $J$ is an integer multiple of its smallest positive eigenvalue. The return amplitude at time $\\tau$ is $(e^{-i\\tau J})_{00}$.",
+          "title": "Escobar–Garcia Conjecture 4.1 on early state exclusion in seven-qubit spin chains",
+          "value": "The conjecture asks whether an integer-multiple condition on the spectrum determines when the sender site becomes empty before the first perfect transfer."
+        },
+        "zh": {
+          "statement": "证明在所有 $0<\\tau<T$ 的时刻，首站点的返回振幅均非零，当且仅当 $J$ 的每个正特征值都是最小正特征值的整数倍。时刻 $\\tau$ 的返回振幅为 $(e^{-i\\tau J})_{00}$。",
+          "title": "Escobar–Garcia 猜想 4.1：七量子比特自旋链中的早期态排除",
+          "value": "猜想询问，谱的整数倍条件能否判定发送端在首次完美态转移前是否曾经清空。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mia G. Escobar",
+          "Valentin Garcia"
+        ],
+        "locator": "Conjecture 4.1, §4, printed and PDF p. 10.",
+        "path": "README.md",
+        "prior_credit": "Mia G. Escobar and Valentin Garcia pose Conjecture 4.1 and prove two special families in Theorems 3.2 and 3.4. The preprint lists Anastasiia Minenkova as project advisor. TrureTuring proves the full seven-site equivalence in the cited fixed declaration.",
+        "revision": "b2f4c9c2e0f9ec54b8a0e14f5cb5666ff46f050b",
+        "sha256": "112dfc7c43b1e009e19709dd0c59d8eb9077f28c82d72bb2cf97efaa323eb0b0"
+      },
+      "state": "preparing",
+      "target_digest": "c3d2ef182e015c51d7ea69da4478b70d20f5483447e66731cafaeed00b076990"
+    }
+  }
 }
